@@ -1,0 +1,37 @@
+
+:root {
+  --color-custoum: teal;
+  --color-primary: white;
+  --color-secundary: #d3cfcf;
+
+  --color-text-primary: black;
+  --color-text-secundary: gray;
+  --color-text-white: white;
+
+  --tamano-fuente: 16px;
+  --espaciado: 1rem;
+}
+
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 200px;
+  background-color: white;
+}
+
+mat-toolbar {
+  background-color: teal;
+  color: white;
+}
+
+mat-icon {
+  color: white;
+}
+
+
+
+
+
+

@@ -1,0 +1,66 @@
+<div class="buscador">
+  <mat-form-field appearance="outline">
+    <mat-label>Buscar paciente</mat-label>
+    <input matInput [(ngModel)]="searchPaciente" placeholder="Escribe el nombre del paciente">
+  </mat-form-field>
+</div>
+
+<div class="grid-container">
+  <mat-card class="paciente-card"
+  *ngFor="let paciente of pacientes | filterPacientes:searchPaciente | paginate: { itemsPerPage: 5, currentPage: page }; trackBy: trackById">
+
+  <mat-card-header>
+    <div mat-card-avatar class="avatar-icon">
+      <img *ngIf="paciente.sexo.tipoSexo.toLowerCase() === 'masculino'" src="assets/hombre.png" alt="Hombre" />
+      <img *ngIf="paciente.sexo.tipoSexo.toLowerCase() === 'femenino'" src="assets/mujer.png" alt="Mujer" />
+    </div>
+
+    <mat-card-title>{{ paciente.primerApellido }} {{ paciente.segundoApellido }} {{ paciente.primerNombre }}</mat-card-title>
+    <mat-card-subtitle>{{ paciente.activo ? '🟢 Paciente activo' : '🔴 Paciente inactivo' }}</mat-card-subtitle>
+
+    <button mat-icon-button [matMenuTriggerFor]="menu" class="menu-btn">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="verDetalles(paciente)">
+        <mat-icon>visibility</mat-icon>
+        <span>Ver ficha completa</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>edit</mat-icon>
+        <span>Editar</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>delete</mat-icon>
+        <span>Eliminar</span>
+      </button>
+    </mat-menu>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="detalle-item">
+      <mat-icon class="detalle-icon">event</mat-icon>
+      <strong>Edad:</strong> {{ getEdad(paciente.fechaNacimiento) }} años
+    </p>
+    <p class="detalle-item">
+      <img class="detalle-icon" src="assets/genero.png" alt="Genero" />
+      <strong>Género:</strong> {{ paciente.sexo.tipoSexo }}
+    </p>
+  </mat-card-content>
+
+</mat-card>
+
+</div>
+
+<div class="pagination-container">
+  <pagination-controls
+    (pageChange)="page = $event"
+    previousLabel="Anterior"
+    nextLabel="Siguiente"
+    [autoHide]="true"
+    [maxSize]="5">
+  </pagination-controls>
+</div>
+
+

@@ -1,0 +1,125 @@
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 16px;
+  padding: 16px;
+  
+}
+
+.paciente-card {
+  padding: 16px;
+}
+
+mat-card-subtitle {
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.avatar-icon {
+  background-color: white;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;     
+  justify-content: center; 
+  overflow: hidden; 
+}
+
+.avatar-icon img {
+  width: 70%;       
+  height: 70%;
+  object-fit: cover; 
+}
+
+.menu-btn {
+  margin-left: auto;
+}
+
+.buscador {
+  max-width: 1200px;
+  margin: 20px auto; 
+  padding: 0 10px;
+}
+
+.buscador mat-form-field {
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  transition: box-shadow 0.3s ease;
+  height: 56px; 
+}
+
+.buscador mat-form-field .mat-form-field-wrapper {
+  padding-bottom: 0 !important;
+}
+
+.buscador mat-form-field .mat-form-field-flex {
+  min-height: 56px !important;
+  padding: 0 16px;
+}
+
+.buscador input.mat-input-element {
+  height: 56px;
+  padding: 0 12px;
+  font-size: 16px;
+  line-height: 56px;
+}
+
+
+.pagination-container {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+}
+
+::ng-deep .ngx-pagination li a,
+::ng-deep .ngx-pagination li span {
+  color: teal;
+  padding: 0.5rem 0.75rem;
+  margin: 0 0.25rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+  outline: none !important;
+}
+
+::ng-deep .ngx-pagination li a:hover,
+::ng-deep .ngx-pagination li a:focus,
+::ng-deep .ngx-pagination li a:active {
+  background-color: teal;
+  color: white !important;
+}
+
+::ng-deep .current {
+  background: transparent !important;
+  background-color: teal !important;
+}
+
+
+.detalle-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.detalle-icon {
+  color: black;
+  font-size: 20px;
+  flex-shrink: 0; 
+}
+
+p img {
+  width: 25px;       
+  height: 25px;
+}
+
+
+
+
+
+

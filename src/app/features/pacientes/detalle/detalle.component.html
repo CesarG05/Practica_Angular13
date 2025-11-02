@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>Ficha del paciente</h2>
+    <mat-dialog-content>
+        <p class="detalle-item">
+            <mat-icon class="detalle-icon">person</mat-icon>
+            <strong>Nombre Completo:</strong> {{ nombreCompleto }}
+        </p>
+        <p class="detalle-item">
+            <mat-icon class="detalle-icon">event</mat-icon>
+            <strong>Edad:</strong> {{ getEdad(data.fechaNacimiento) }} años
+        </p>
+        <p class="detalle-item">
+            <mat-icon class="detalle-icon">event</mat-icon>
+            <strong>Fecha Nacimiento:</strong> {{ data.fechaNacimiento | date:'MM-dd-yyyy' }}
+        </p>
+        <p class="detalle-item">
+            <mat-icon class="detalle-icon">wc</mat-icon>
+            <strong>Género:</strong> {{ data.sexo.tipoSexo }}
+        </p>
+        <p class="detalle-item">
+            <mat-icon class="detalle-icon">phone</mat-icon>
+            <strong>Teléfono:</strong> {{ data.telefono }}
+        </p>
+        <p class="detalle-item">
+            <mat-icon class="detalle-icon">email</mat-icon>
+            <strong>Correo Electrónico:</strong> {{ data.correoElectronico }}
+        </p>
+        <p class="detalle-item">
+            <mat-icon class="detalle-icon">home</mat-icon>
+            <strong>Dirección:</strong> {{ data.direccion }}
+        </p>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+      <button mat-button mat-dialog-close>Cerrar</button>
+    </mat-dialog-actions>
+
+
